@@ -7,17 +7,21 @@ const main = async () => {
     const users = await db.select().from(usersTable);
     console.log("All:", users);
 
-    const [user] = await db
-      .select()
-      .from(usersTable)
-      .where(eq(usersTable.email, "sara@gamil.com"));
-    console.log("Databse connected successfully");
-    console.log("User", user);
-    if (!user) {
-      console.log("User not found");
-    } else {
-      console.log(user.name);
-    }
+    const [updated] = await db
+
+      .update(usersTable)
+      .set({ age: 32 })
+      .where(eq(usersTable.email, "jogn@gamil.com"))
+      .returning();
+    console.log("Databse updated successfully");
+    console.log("User", updated);
+
+    await db.delete(usersTable).where(eq(usersTable.email, "sara@gamil.com"));
+    // if (!user) {
+    //   console.log("User not found");
+    // } else {
+    //   console.log(user.name);
+    // }
   } catch (error) {
     console.log("Database connection failed", error);
     process.exitCode = 1;
