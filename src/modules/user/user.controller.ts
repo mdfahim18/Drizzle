@@ -44,3 +44,24 @@ export const getUserById = async (req: Request, res: Response) => {
     data: user,
   });
 };
+
+export const updateUser = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const result = await userService.updateUser(id, req.body);
+
+  if (!result.ok) {
+    const statusCode = result.reason === "NOT_FOUND" ? 404 : 409;
+
+    res.status(statusCode).json({ success: false, error: result.error });
+
+    return;
+  }
+
+  return res
+    .status(200)
+    .json({
+      success: true,
+      message: "User updated successfully",
+      data: result.data,
+    });
+};
