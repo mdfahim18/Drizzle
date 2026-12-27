@@ -1,7 +1,7 @@
 import { date } from "drizzle-orm/cockroach-core";
 import { NewUser } from "../../db/schema/users";
 import * as userRepository from "./user.repository";
-import { createUserInputType } from "./user.validation";
+import { createUserInputType, updateUserInputType } from "./user.validation";
 
 export const getAllUser = () => {
   return userRepository.findAll();
@@ -22,7 +22,7 @@ export const createUser = async (payload: createUserInputType) => {
   return { ok: true as const, date: user };
 };
 
-export const updateUser = async (id: number, payload: Partial<NewUser>) => {
+export const updateUser = async (id: number, payload: updateUserInputType) => {
   const existing = await userRepository.findById(id);
 
   if (!existing) {
