@@ -3,6 +3,8 @@ import * as userService from "@/modules/user/user.service";
 import { sendResponse } from "@/utils/sendResponse";
 
 export const createUser = async (req: Request, res: Response) => {
+  console.log("Top of the createUser");
+
   const result = await userService.createUser(req.body);
 
   if (!result.ok) {

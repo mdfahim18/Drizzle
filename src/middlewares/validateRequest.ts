@@ -4,6 +4,7 @@ import { sendResponse } from "@/utils/sendResponse";
 
 export const validateRequest = (schema: z.ZodType) => {
   return async (req: Request, res: Response, next: NextFunction) => {
+    console.log("Before safeParseAsync");
     const result = await schema.safeParseAsync(req.body);
 
     if (!result.success) {
@@ -16,6 +17,7 @@ export const validateRequest = (schema: z.ZodType) => {
     }
 
     req.body = result.data;
+    console.log("After req.body = result.data");
     next();
   };
 };
