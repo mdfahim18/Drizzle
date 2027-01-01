@@ -10,7 +10,7 @@ import {
 } from "drizzle-orm/pg-core";
 import { usersTable } from "./users";
 
-const priorityEnum = pgEnum("todo_priority", ["low", "medium", "high"]);
+export const priorityEnum = pgEnum("todo_priority", ["low", "medium", "high"]);
 
 export const todosTable = pgTable(
   "todos",
